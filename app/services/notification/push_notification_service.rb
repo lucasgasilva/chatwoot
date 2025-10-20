@@ -104,7 +104,7 @@ class Notification::PushNotificationService
     return unless chatwoot_hub_enabled?
     return unless subscription.fcm?
 
-    ChatwootHub.send_push(fcm_options(subscription))
+    # ChatwootHub.send_push(fcm_options(subscription))
   end
 
   def firebase_credentials_present?
@@ -112,7 +112,7 @@ class Notification::PushNotificationService
   end
 
   def chatwoot_hub_enabled?
-    ActiveModel::Type::Boolean.new.cast(ENV.fetch('ENABLE_PUSH_RELAY_SERVER', true))
+    ActiveModel::Type::Boolean.new.cast(ENV.fetch('ENABLE_PUSH_RELAY_SERVER', false))
   end
 
   def remove_subscription_if_error(subscription, response)
